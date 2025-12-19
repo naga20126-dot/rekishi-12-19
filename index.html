@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>近代日本経済史：物流・交通・金融の変遷</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+JP:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #fdfbf7;
+            color: #2d3748;
+        }
+        
+        h1, h2, h3, .serif {
+            font-family: 'Noto Serif JP', serif;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+        }
+
+        #event-info {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Quiz Specific Styles - Light Theme */
+        .btn-option {
+            transition: all 0.2s;
+            border: 1px solid #e2e8f0;
+            background-color: #ffffff;
+            color: #4a5568;
+        }
+        .btn-option:hover:not(:disabled) {
+            background-color: #f7fafc;
+            border-color: #cbd5e0;
+            transform: translateY(-1px);
+        }
+        .btn-option.correct {
+            background-color: #f0fff4;
+            color: #22543d;
+            border-color: #48bb78;
+            font-weight: 700;
+        }
+        .btn-option.incorrect {
+            background-color: #fff5f5;
+            color: #742a2a;
+            border-color: #f56565;
+        }
+
+        .reference-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+        }
+
+        .pulse-hint {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased">
+
+    <!-- Header -->
+    <header class="bg-slate-900 text-white shadow-xl">
+        <div class="container mx-auto px-4 py-12">
+            <h1 class="text-3xl md:text-5xl font-bold mb-4 text-center">日本経済史：近代の奔流</h1>
+            <p class="text-center text-slate-400 max-w-3xl mx-auto text-lg leading-relaxed">
+                明治の産業革命から敗戦期の統制経済まで。画像資料に基づいた年表とデータで、日本の経済的変遷を辿ります。
+            </p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-10 space-y-16">
+
+        <!-- 1. Integrated Timeline Visual -->
+        <section class="bg-white rounded-3xl shadow-sm p-8 md:p-12 border border-gray-100">
+            <div class="mb-10 text-center">
+                <h2 class="text-3xl font-bold text-slate-800 serif mb-4">経済変動グラフと重要イベント</h2>
+                <div class="inline-flex items-center px-4 py-2 bg-indigo-50 text-indigo-700 rounded-full text-sm font-bold pulse-hint">
+                    <span>👇 グラフの各ポイントをクリックして詳細を確認</span>
+                </div>
+            </div>
+
+            <div class="chart-container mb-12">
+                <canvas id="modernEconomyChart"></canvas>
+            </div>
+
+            <!-- 解説ボックス -->
+            <div id="event-info" class="bg-slate-50 rounded-2xl p-8 border border-slate-200 mb-12 min-h-[200px] flex flex-col justify-center">
+                <div id="info-content-active" class="hidden">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between mb-4 gap-2">
+                        <h3 id="info-year-title" class="text-2xl font-bold text-slate-900 serif"></h3>
+                        <span id="info-tag" class="px-4 py-1 rounded-full text-xs font-bold text-white text-center"></span>
+                    </div>
+                    <p id="info-body" class="text-gray-700 text-lg leading-relaxed mb-4"></p>
+                    <div class="pt-4 border-t border-slate-200">
+                        <p class="text-sm font-semibold text-slate-500">学習の繋がり：<span id="info-link" class="font-normal text-slate-700"></span></p>
+                    </div>
+                </div>
+                <div id="info-placeholder" class="text-center py-10">
+                    <p class="text-slate-400 text-xl serif italic">グラフ上のポイントを選択すると、資料に基づいた詳細が表示されます</p>
+                </div>
+            </div>
+
+            <!-- 学習用参考画像 -->
+            <div class="mt-16 border-t border-slate-100 pt-12">
+                <div class="flex flex-col md:flex-row items-center justify-between mb-8 gap-4">
+                    <div class="text-left">
+                        <h3 class="text-2xl font-bold text-slate-800 serif">原本資料：明治〜敗戦期の経済史年表</h3>
+                        <p class="text-slate-500">画像をクリックすると拡大表示（別タブ）されます</p>
+                    </div>
+                    <div class="text-sm text-slate-400 italic">資料出典: IMG-1202.jpg</div>
+                </div>
+                <div class="flex justify-center">
+                    <a href="https://i.postimg.cc/jSsgRgTq/IMG-1202.jpg" target="_blank" class="block w-full max-w-4xl">
+                        <img src="https://i.postimg.cc/jSsgRgTq/IMG-1202.jpg" 
+                             alt="明治〜敗戦期の経済史年表" 
+                             class="reference-image border-8 border-white transition-transform duration-300 hover:scale-[1.01]"
+                             onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'p-10 bg-gray-100 text-gray-400 rounded-xl text-center\'>画像の読み込みに失敗しました</div>';">
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 分野別学習ポイント -->
+        <section>
+            <div class="mb-12 text-center">
+                <h2 class="text-3xl font-bold text-slate-800 serif">資料から読み解く3つの重要視点</h2>
+                <div class="w-24 h-1 bg-indigo-600 mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Finance -->
+                <div class="flex flex-col bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="bg-indigo-900 text-white p-6">
+                        <h3 class="text-xl font-bold flex items-center"><span class="mr-2">💴</span> 金融・通貨の変遷</h3>
+                    </div>
+                    <div class="p-8 space-y-4">
+                        <div class="border-l-4 border-indigo-200 pl-4">
+                            <h4 class="font-bold text-slate-800">松方財政と日銀</h4>
+                            <p class="text-sm text-gray-600">1882年、不換紙幣を整理し銀兌換を確立。近代通貨制度の基礎が築かれた。</p>
+                        </div>
+                        <div class="border-l-4 border-indigo-200 pl-4">
+                            <h4 class="font-bold text-slate-800">金本位制の確立(1897)</h4>
+                            <p class="text-sm text-gray-600">日清戦争の賠償金を元手に確立。欧米列強との対等な貿易・金融取引が可能に。</p>
+                        </div>
+                        <div class="border-l-4 border-indigo-200 pl-4">
+                            <h4 class="font-bold text-slate-800">管理通貨制度への移行</h4>
+                            <p class="text-sm text-gray-600">1931年の金輸出再禁止により、金に縛られない柔軟な通貨発行(高橋財政)が可能となった。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Logistics -->
+                <div class="flex flex-col bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="bg-blue-800 text-white p-6">
+                        <h3 class="text-xl font-bold flex items-center"><span class="mr-2">🚢</span> 物流・産業の拡大</h3>
+                    </div>
+                    <div class="p-8 space-y-4">
+                        <div class="border-l-4 border-blue-200 pl-4">
+                            <h4 class="font-bold text-slate-800">海運業の独占と発展</h4>
+                            <p class="text-sm text-gray-600">三菱・日本郵船による組織化。第一次大戦景気(1915)では空前の「船成金」を生んだ。</p>
+                        </div>
+                        <div class="border-l-4 border-blue-200 pl-4">
+                            <h4 class="font-bold text-slate-800">重工業化(1901〜)</h4>
+                            <p class="text-sm text-gray-600">八幡製鉄所の操業により、物流の主流が軽工業品から重厚長大物へと変化した。</p>
+                        </div>
+                        <div class="border-l-4 border-blue-200 pl-4">
+                            <h4 class="font-bold text-slate-800">重要産業統制法(1931)</h4>
+                            <p class="text-sm text-gray-600">不況下でカルテルを容認。産業全体が自由競争から国家主導の統制へとシフトした。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transport -->
+                <div class="flex flex-col bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="bg-emerald-800 text-white p-6">
+                        <h3 class="text-xl font-bold flex items-center"><span class="mr-2">🚂</span> 交通・国家の統制</h3>
+                    </div>
+                    <div class="p-8 space-y-4">
+                        <div class="border-l-4 border-emerald-200 pl-4">
+                            <h4 class="font-bold text-slate-800">鉄道国有化(1906)</h4>
+                            <p class="text-sm text-gray-600">日露戦争を機に主要17私鉄を国有化。軍事・産業輸送を国家が一元管理。</p>
+                        </div>
+                        <div class="border-l-4 border-emerald-200 pl-4">
+                            <h4 class="font-bold text-slate-800">国家総動員法(1938)</h4>
+                            <p class="text-sm text-gray-600">日中戦争下、議会を通さず物資・労働力を動員可能に。経済の自由が消滅。</p>
+                        </div>
+                        <div class="border-l-4 border-emerald-200 pl-4">
+                            <h4 class="font-bold text-slate-800">食糧管理法(1942)</h4>
+                            <p class="text-sm text-gray-600">米の配給制を開始。中世の「座」や市場とは対極にある、究極の国家管理体制。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Quiz Section -->
+        <section class="max-w-4xl mx-auto">
+            <div class="bg-white rounded-3xl p-10 shadow-xl border border-gray-100">
+                <div class="mb-10 text-center border-b border-gray-100 pb-6">
+                    <h2 class="text-3xl font-bold serif text-slate-800">資料読み取りクイズ（全10問）</h2>
+                    <p class="text-slate-500 mt-2">年表資料とグラフの知識を総動員して挑戦しましょう</p>
+                </div>
+                <div id="quiz-wrapper" class="space-y-12 text-slate-800"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-100 border-t border-gray-300 py-12">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-slate-500 text-sm">近代日本経済史 デジタルアーカイブ | 資料提供: 画像IMG-1202.jpg</p>
+        </div>
+    </footer>
+
+    <script>
+        const economyHistory = [
+            { year: 1872, val: 35, title: "近代インフラの夜明け", tag: "交通", link: "新橋・横浜間鉄道開通", body: "日本の近代化は鉄道と銀行から始まりました。国立銀行条例(1872)により民間銀行の設立が促進されました。" },
+            { year: 1882, val: 20, title: "松方財政と日本銀行", tag: "金融", link: "銀兌換制度の確立", body: "激しいインフレを鎮めるため、日本銀行が設立されました。一元的な紙幣発行体制が整いました。" },
+            { year: 1897, val: 65, title: "金本位制の確立", tag: "金融", link: "貨幣法の制定", body: "日清戦争の賠償金を元手に金本位制へ。日本の円が国際通貨としての信用を得た瞬間です。" },
+            { year: 1901, val: 60, title: "官営八幡製鉄所の操業", tag: "産業", link: "重化学工業の礎", body: "自給を目指して操業開始。原料の海外依存と大量輸送が課題となりました。" },
+            { year: 1906, val: 75, title: "鉄道国有化の断行", tag: "交通", link: "鉄道国有法の公布", body: "日露戦争の経験から、主要幹線私鉄17社が国家に買い上げられました。" },
+            { year: 1915, val: 98, title: "第一次大戦景気", tag: "経済", link: "世界的な物資不足", body: "欧州が戦場となり日本の輸出が急増。海運業は「船成金」を多数生みました。" },
+            { year: 1927, val: 25, title: "金融恐慌の勃発", tag: "金融", link: "モラトリアムの発動", body: "銀行の倒産が相次ぎました。高橋是清蔵相による支払猶予令で沈静化。" },
+            { year: 1931, val: 35, title: "昭和恐慌と統制の開始", tag: "経済", link: "重要産業統制法", body: "金輸出を再禁止。高橋是清の積極財政により景気は回復するが、産業統制が強まりました。" },
+            { year: 1938, val: 55, title: "国家総動員法", tag: "統制", link: "戦時体制の完成", body: "日中戦争の拡大により、議会の承認なく物資・労働力を政府が動員可能に。" },
+            { year: 1942, val: 40, title: "食糧管理法", tag: "統制", link: "米の配給制度", body: "市場取引が完全に停止し、政府が米の全量を管理する仕組みとなりました。" }
+        ];
+
+        let myChart;
+
+        function initChart() {
+            const ctx = document.getElementById('modernEconomyChart').getContext('2d');
+            myChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: economyHistory.map(e => e.year),
+                    datasets: [{
+                        label: '景気変動',
+                        data: economyHistory.map(e => e.val),
+                        borderColor: '#312e81',
+                        backgroundColor: 'rgba(49, 46, 129, 0.08)',
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 8,
+                        pointHoverRadius: 14,
+                        pointBackgroundColor: economyHistory.map(e => {
+                            if (e.tag === '金融') return '#6366f1';
+                            if (e.tag === '交通') return '#10b981';
+                            if (e.tag === '産業') return '#f59e0b';
+                            if (e.tag === '統制') return '#ef4444';
+                            return '#3b82f6';
+                        }),
+                        pointBorderWidth: 3,
+                        pointBorderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { display: false, min: 0, max: 110 },
+                        x: { grid: { display: false }, ticks: { font: { weight: 'bold' } } }
+                    },
+                    plugins: { legend: { display: false }, tooltip: { enabled: false } },
+                    onClick: (event) => {
+                        const points = myChart.getElementsAtEventForMode(event, 'nearest', { intersect: true }, true);
+                        if (points.length) updateInfoBox(points[0].index);
+                    }
+                }
+            });
+        }
+
+        function updateInfoBox(index) {
+            const item = economyHistory[index];
+            const content = document.getElementById('info-content-active');
+            const placeholder = document.getElementById('info-placeholder');
+            const title = document.getElementById('info-year-title');
+            const tag = document.getElementById('info-tag');
+            const body = document.getElementById('info-body');
+            const link = document.getElementById('info-link');
+
+            placeholder.classList.add('hidden');
+            content.classList.remove('hidden');
+
+            title.innerText = `${item.year}年：${item.title}`;
+            tag.innerText = item.tag;
+            body.innerText = item.body;
+            link.innerText = item.link;
+
+            tag.className = 'px-4 py-1 rounded-full text-xs font-bold text-white text-center';
+            if (item.tag === '金融') tag.classList.add('bg-indigo-600');
+            else if (item.tag === '交通') tag.classList.add('bg-emerald-600');
+            else if (item.tag === '産業') tag.classList.add('bg-amber-600');
+            else if (item.tag === '統制') tag.classList.add('bg-red-600');
+
+            const box = document.getElementById('event-info');
+            box.classList.add('bg-indigo-50', 'ring-2', 'ring-indigo-200');
+            setTimeout(() => box.classList.remove('bg-indigo-50', 'ring-2', 'ring-indigo-200'), 500);
+        }
+
+        const quizItems = [
+            {
+                q: "1931年の年表にある「重要産業統制法」の説明として正しいものは？",
+                options: ["独占を禁止し自由競争を促進した", "不況対策としてカルテル（企業連合）を容認・助長した", "すべての民間企業を国有化した", "海外への投資を禁止した"],
+                ans: 1,
+                exp: "世界恐慌下の不況に対応するため、政府が企業のカルテル結成を容認し、産業の統制を図った法律です。これが後の戦時統制への一歩となりました。"
+            },
+            {
+                q: "1906年に公布された「鉄道国有法」の主な目的は何ですか？",
+                options: ["観光客を増やすため", "軍事輸送の効率化と産業の統一的発展のため", "鉄道運賃を無料にするため", "蒸気機関車を廃止するため"],
+                ans: 1,
+                exp: "日露戦争での経験から、軍事輸送における私鉄・国有鉄道の混在による非効率が問題視され、国家による一元管理が決定されました。"
+            },
+            {
+                q: "1942年の「食糧管理法」の背景にある状況はどれですか？",
+                options: ["米が余りすぎて困っていた", "戦時下の物資不足により食糧配給を統制する必要があった", "海外へ米を輸出するため", "パン食を普及させるため"],
+                ans: 1,
+                exp: "日中戦争・太平洋戦争の激化に伴う極端な物資不足の中、米などの主要食糧を政府が買い上げ、国民に公平に配給するための制度です。"
+            },
+            {
+                q: "1915年以降の「第一次大戦景気」で、日本で特に急成長した産業は？",
+                options: ["自動車産業", "海運・造船業", "IT産業", "アニメ産業"],
+                ans: 1,
+                exp: "欧州が戦場となり世界の船が不足したため、日本の海運・造船業が空前の好景気となり、多くの「船成金」が誕生しました。"
+            },
+            {
+                q: "1882年に日本銀行が設立された際、松方正義が行った財政政策の主な目的は？",
+                options: ["金輸出を解禁すること", "不換紙幣を整理し、インフレを収束させること", "鉄道をすべて民営化すること", "増税して海外旅行を推奨すること"],
+                ans: 1,
+                exp: "明治初期の激しいインフレを抑えるため、紙幣の価値を安定させ、銀兌換制度を確立して近代的な金融システムを構築しようとしました。"
+            },
+            {
+                q: "1938年に公布された「国家総動員法」により、政府が可能になったことは？",
+                options: ["国民の選挙権を剥奪すること", "議会の承認なしに労働力や物資を徴用すること", "海外旅行を完全に自由化すること", "すべての子供に大学教育を義務付けること"],
+                ans: 1,
+                exp: "戦争遂行のために、議会の議決を経ずに、勅令によって人的・物的資源を政府が自由に動員できるという、戦時体制下の強力な統制法です。"
+            },
+            {
+                q: "1897年の「金本位制の確立」において、日本がその準備金（金）として利用したものは？",
+                options: ["米の輸出で得た外貨", "日清戦争の賠償金", "国民から集めた献金", "イギリスからの借款"],
+                ans: 1,
+                exp: "日清戦争で得た多額の賠償金（ポンド貨）を金準備に充てることで、日本は念願の金本位制に移行し、国際金融市場への参入を果たしました。"
+            },
+            {
+                q: "1927年の「金融恐慌」の際、高橋是清が行った応急措置は？",
+                options: ["すべての銀行を即座に国有化した", "3週間の支払猶予（モラトリアム）を断行した", "金利を大幅に引き上げた", "紙幣の裏側を白紙にして発行した"],
+                ans: 1,
+                exp: "銀行への取り付け騒ぎを鎮めるため、支払猶予令を出し、急造の裏が白い二百円札を大量発行して混乱を収拾しました。"
+            },
+            {
+                q: "1872年、日本で最初の鉄道が開通した区間は？",
+                options: ["東京 - 京都", "新橋 - 横浜", "大阪 - 神戸", "上野 - 青森"],
+                ans: 1,
+                exp: "明治5年、イギリスの技術支援を受けて新橋・横浜間が開通しました。これが日本の近代物流と交通の大きな転換点となりました。"
+            },
+            {
+                q: "年表資料において、1931年（昭和6年）に「金輸出再禁止」を行った目的は？",
+                options: ["海外旅行を制限するため", "円安を誘導して輸出を促進し、不況を脱出するため", "金を宝飾品として加工するため", "外国との貿易を完全に停止するため"],
+                ans: 1,
+                exp: "昭和恐慌下で、井上準之助の金解禁政策によるデフレを打破するため、再び金本位制を離脱。これにより管理通貨制度へ移行し、景気回復の足がかりとしました。"
+            }
+        ];
+
+        function initQuiz() {
+            const wrapper = document.getElementById('quiz-wrapper');
+            quizItems.forEach((item, idx) => {
+                const qDiv = document.createElement('div');
+                qDiv.className = "bg-slate-50 p-8 rounded-2xl border border-gray-200";
+                qDiv.innerHTML = `
+                    <h4 class="text-xl font-bold mb-6 text-indigo-800">Q${idx + 1}. ${item.q}</h4>
+                    <div class="grid grid-cols-1 gap-3" id="q-opts-${idx}"></div>
+                    <div id="q-exp-${idx}" class="mt-6 p-6 bg-white rounded-xl border border-indigo-100 shadow-sm hidden">
+                        <span class="font-bold text-indigo-600 block mb-2">💡 解説</span>
+                        <p class="text-slate-600 leading-relaxed">${item.exp}</p>
+                    </div>
+                `;
+                wrapper.appendChild(qDiv);
+
+                const optContainer = document.getElementById(`q-opts-${idx}`);
+                item.options.forEach((opt, oIdx) => {
+                    const btn = document.createElement('button');
+                    btn.className = "btn-option w-full text-left p-4 rounded-xl shadow-sm";
+                    btn.innerText = opt;
+                    btn.onclick = () => {
+                        const allBtns = optContainer.querySelectorAll('button');
+                        allBtns.forEach(b => b.disabled = true);
+                        if (oIdx === item.ans) {
+                            btn.classList.add('correct');
+                        } else {
+                            btn.classList.add('incorrect');
+                            allBtns[item.ans].classList.add('correct');
+                        }
+                        document.getElementById(`q-exp-${idx}`).classList.remove('hidden');
+                    };
+                    optContainer.appendChild(btn);
+                });
+            });
+        }
+
+        window.onload = () => {
+            initChart();
+            initQuiz();
+        };
+    </script>
+</body>
+</html>
